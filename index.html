@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Կինոխոսք | Հայկական կինո</title>
+
+    <style>
+        body {
+            background-color: #102542;
+            color: white;
+            text-align: center;
+            padding: 50px 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        h2 {
+            color: #f5e6b3;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        button {
+            background-color: #007dff;
+            color: white;
+            font-size: 18px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        select {
+            padding: 12px;
+            font-size: 17px;
+            border-radius: 10px;
+            margin: 15px;
+            max-width: 90%;
+        }
+
+        input {
+            width: 280px;
+            max-width: 80%;
+            padding: 14px;
+            border: 2px solid #c9a227;
+            border-radius: 10px;
+            font-size: 17px;
+            margin: 15px;
+        }
+
+        .movie, .quote {
+            background-color: #18202d;
+            border: 1px solid #c9a227;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 550px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .movie h3, .quote p {
+            color: #f5e6b3;
+        }
+
+        .movie p, .quote small {
+            color: #c9a227;
+        }
+
+        .movie p {
+            font-size: 16px;
+        }
+
+        #movieInfo img {
+            max-width: 90%;
+            height: auto;
+            border-radius: 12px;
+            margin: 15px;
+        }
+
+        .quote p {
+            white-space: pre-line;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎬 Կինոխոսք</h1>
+
+    <p>Ֆիլմերի անմոռանալի խոսքերը մեկ վայրում</p>
+
+    <button onclick="toggleMovies()">
+        🇦🇲 Հայկական ֆիլմեր
+    </button>
+
+    <select id="movieSelect" onchange="showMovie()">
+        <option value="">Ընտրիր ֆիլմը</option>
+        <option value="namus">Նամուս</option>
+        <option value="pepo">Պեպո</option>
+        <option value="mountains">Մենք ենք, մեր սարերը</option>
+        <option value="pomegranate">Նռան գույնը</option>
+        <option value="hayrik">Հայրիկ</option>
+    </select>
+
+    <div id="movieInfo"></div>
+
+    <div id="movies" style="display: none;">
+
+        <div class="movie">
+            <h3>Նամուս</h3>
+            <p>1926 թվական</p>
+        </div>
+
+        <div class="movie">
+            <h3>Պեպո</h3>
+            <p>1935 թվական</p>
+        </div>
+
+        <div class="movie">
+            <h3>Մենք ենք, մեր սարերը</h3>
+            <p>1969 թվական</p>
+        </div>
+
+        <div class="movie">
+            <h3>Նռան գույնը</h3>
+            <p>1969 թվական</p>
+        </div>
+
+        <div class="movie">
+            <h3>Հայրիկ</h3>
+            <p>1972 թվական</p>
+        </div>
+
+    </div>
+
+    <h2>Մեջբերումների որոնում</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Որոնել մեջբերում..."
+    >
+
+    <div id="quotes">
+
+        <div class="quote">
+            <p>Երբեք մի դադարիր հավատալ քո երազանքներին։</p>
+            <small>Փորձնական տեքստ — ֆիլմից չէ</small>
+        </div>
+
+        <div class="quote">
+            <p>Ամեն ճանապարհ սկսվում է առաջին քայլից։</p>
+            <small>Փորձնական տեքստ — ֆիլմից չէ</small>
+        </div>
+
+        <div class="quote">
+            <p>Երբեմն լռությունն ավելի շատ բան է ասում։</p>
+            <small>Փորձնական տեքստ — ֆիլմից չէ</small>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Ֆիլմերի ցուցադրում
+
+        function showMovie() {
+
+            const selected = document.getElementById("movieSelect").value;
+            const info = document.getElementById("movieInfo");
+
+            const movies = {
+                namus: "Նամուս — 1926",
+                pepo: "Պեպո — 1935",
+                mountains: "Մենք ենք, մեր սարերը — 1969",
+                pomegranate: "Նռան գույնը — 1969",
+                hayrik: "Հայրիկ — 1972"
+            };
+
+            // Ֆիլմերի պաստառների հասցեները
+
+            const posters = {
+                namus: "posters/namus.jpg",
+                pepo: "posters/pepo.jpg",
+                mountains: "posters/mountains.jpg",
+                pomegranate: "posters/pomegranate.jpg",
+                hayrik: "posters/hayrik.jpg"
+            };
+
+            // Ֆիլմերի մեջբերումները
+
+           
+const quotes = {
+
+    namus: [
+        "Ինձ համար իմ նամուսը ամեն ինչից վեր է։ Ես թույլ չեմ տա, որ Շամախիում իմ տան վրա մատնացույց անեն։",
+        "Աստծո առաջ տված խոսքը սուրբ է. եթե փրկվենք, մեր երեխաները պետք է միանան։",
+        "Ես մեղք չունեմ... Ինչո՞ւ եք ինձ դատում առանց լսելու։",
+        "Ես իմ ձեռքով կործանեցի նրան, ում սիրում էի ամենից շատ։",
+        "Ահա ձեր նամուսը... Այն խլեց անմեղ կյանքը։"
+    ],
+
+    pepo: [
+        "Արդարությունը գուցե ուշանա, բայց ճշմարտությունը միշտ իր ճանապարհը գտնում է։",
+        "Աղքատ լինելը ամոթ չէ, անարդարության առաջ լռելն է ամոթ։",
+        "Մարդու արժեքը նրա հարստությամբ չեն չափում, այլ նրա խղճով։",
+        "Ես իմ աշխատանքով եմ ապրում և իմ արժանապատվությամբ։"
+    ],
+
+    mountains: [
+        "Մարդը կարող է հեռու լինել իր տնից, բայց հայրենիքը միշտ իր սրտում է։",
+        "Լեռները լուռ են, բայց նրանց լռության մեջ մի ամբողջ պատմություն կա։",
+        "Ընկերությունը փորձության ժամանակ է ճանաչվում։",
+        "Հողը միայն հող չէ․ այն հիշողություն է, պատմություն ու տուն։"
+    ],
+
+    pomegranate: [
+        "Դուն էն հուրին իս, վուր գեմի կու զավթե,\nՉունքի ինձ զավթեցիր, խելքս տարար, յա՛ր...",
+        "Քանի վուր ջան իմ՝ յար, քիզի ղուրբան իմ,\nԱբրեշումի պես՝ քու ճամփին փռված իմ...",
+        "Ամեն մարդ չի կանա խմի՝ իմ ջուրն ուրիշ ջրեն է,\nԱմեն մարդ չի կանա կարդա՝ իմ գիրն ուրիշ գրեն է,\nԲունիաթս ավազ չիմանաս՝ քարափ է, քարուկրեն է,\nՍելավի պես առանց ցամքիլ՝ դուն շուտով խարաբ մի՛ անի։",
+        "Աշխարհս մեզ չի մնալու՝ իմաստնասիրաց ասածով…\nԼավ մարդն էն է՝ գլուխը պահի աշխարհումս անբիծ պատվով։"
+    ],
+
+    hayrik: [
+        "Հոր խոսքը երբեմն տարիներ անց է հասնում որդու սրտին։",
+        "Ընտանիքը այն վայրն է, որտեղ մարդը միշտ վերադառնալու ճանապարհ ունի։",
+        "Կյանքը մեզ շատ բան է սովորեցնում, բայց ամենակարևորը՝ գնահատել հարազատներին։",
+        "Հայրական սերը միշտ չէ, որ բարձրաձայն է արտահայտվում։"
+    ]
+
+};
+
+
+            if (!selected) {
+                info.innerHTML = "";
+                return;
+            }
+
+            const selectedQuotes = quotes[selected] || [];
+
+            info.innerHTML = `
+                <h2>${movies[selected]}</h2>
+
+                <img src="${posters[selected]}"
+                     width="220"
+                     alt="${movies[selected]}">
+
+                <div class="quote-list">
+
+                    ${selectedQuotes.map(q =>
+                        `<div class="quote"><p>${q.replace(/\n/g, "<br>")}</p></div>`
+                    ).join("")}
+
+                </div>
+            `;
+
+            filterQuotes();
+        }
+
+
+        // Հայկական ֆիլմերի ցուցակի բացում և փակում
+
+        function toggleMovies() {
+
+            const movies = document.getElementById("movies");
+
+            if (movies.style.display === "none") {
+                movies.style.display = "block";
+            } else {
+                movies.style.display = "none";
+            }
+
+        }
+
+
+        // Մեջբերումների որոնում
+
+        function filterQuotes() {
+
+            const search = document.getElementById("search");
+            const text = search.value.toLowerCase();
+
+            const quotes = document.querySelectorAll(".quote");
+
+            quotes.forEach(function(quote) {
+
+                const content = quote.innerText.toLowerCase();
+
+                quote.style.display =
+                    content.includes(text) ? "block" : "none";
+
+            });
+
+        }
+
+        document.getElementById("search").addEventListener("input", filterQuotes);
+
+    </script>
+
+</body>
+</html>
